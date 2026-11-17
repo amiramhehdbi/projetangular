@@ -1,0 +1,36 @@
+<div class="card notifications-card">
+  <div class="card-left">
+    <div class="icon-circle icon-amber">
+      <svg viewBox="0 0 24 24" class="card-icon" fill="currentColor">
+        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/>
+      </svg>
+    </div>
+  </div>
+  <div class="card-body">
+    <h2 class="card-title">Zone de notifications</h2>
+    <p class="notifications-info">
+      Vous avez {{ notificationsList.length }} nouvelles notifications.
+    </p>
+    
+    <button
+      type="button"
+      class="btn-toggle-notif"
+      (click)="toggleNotifications()"
+    >
+      {{ showNotifications ? 'Masquer les notifications' : 'Afficher les notifications' }}
+    </button>
+
+    @if (showNotifications) {
+      <div class="notifications-dropdown">
+        <ul class="notifications-items">
+          @for (notif of notificationsList; track notif) {
+            <li class="notif-item">
+              <span class="notif-bullet">🔔</span>
+              <span>{{ notif }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<div class="card conference-list-card">
+  <div class="card-header-row">
+    <div class="icon-circle icon-teal">
+      <svg viewBox="0 0 24 24" class="card-icon" fill="currentColor">
+        <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h2 class="card-title">Liste des conférences à venir</h2>
+      <p class="card-subtitle">Cliquez sur une conférence pour afficher ses détails.</p>
+    </div>
+  </div>
+
+  <!-- Barre de recherche en two-way data-binding -->
+  <div class="search-box">
+    <input
+      type="text"
+      [(ngModel)]="searchTitle"
+      class="search-input"
+      placeholder="Taper le titre de la conférence"
+    />
+  </div>
+
+  <!-- Affichage de la liste des conférences avec le contrôle de flux natif @for et @empty -->
+  <div class="conferences-grid">
+    @for (conf of filteredConferences; track conf.id) {
+      <app-conference-card
+        [conference]="conf"
+        (register)="inscrire($event)"
+      ></app-conference-card>
+    } @empty {
+      <div class="empty-message">
+        <p>Aucune conférence trouvée pour "{{ searchTitle }}".</p>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="card notifications-page-card">
+  <!-- Header de la page des notifications -->
+  <div class="card-header-row">
+    <div class="icon-circle icon-amber">
+      <svg viewBox="0 0 24 24" class="card-icon" fill="currentColor">
+        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <div class="title-with-badge">
+        <h2 class="card-title">Centre des notifications</h2>
+        @if (unreadCount > 0) {
+          <span class="badge-unread-count">{{ unreadCount }} non lue{{ unreadCount > 1 ? 's' : '' }}</span>
+        }
+      </div>
+      <p class="card-subtitle">Consultez l'historique et les alertes de votre compte</p>
+    </div>
+  </div>
+
+  <!-- Barre d'actions & Filtres -->
+  <div class="actions-bar">
+    <div class="filter-pills">
+      <button
+        type="button"
+        class="filter-pill"
+        [class.active]="filterType === 'all'"
+        (click)="setFilter('all')"
+      >
+        Toutes ({{ notificationsList.length }})
+      </button>
+      <button
+        type="button"
+        class="filter-pill"
+        [class.active]="filterType === 'unread'"
+        (click)="setFilter('unread')"
+      >
+        Non lues ({{ unreadCount }})
+      </button>
+      <button
+        type="button"
+        class="filter-pill"
+        [class.active]="filterType === 'read'"
+        (click)="setFilter('read')"
+      >
+        Lues
+      </button>
+    </div>
+
+    @if (unreadCount > 0) {
+      <button type="button" class="btn-mark-all" (click)="markAllAsRead()">
+        Tout marquer comme lu
+      </button>
+    }
+  </div>
+
+  <!-- Liste des notifications avec @for et @empty -->
+  <div class="notifications-list">
+    @for (notif of filteredNotifications; track notif.id) {
+      <div class="notif-card-item" [class.unread]="!notif.read">
+        <div class="notif-content">
+          <div class="notif-top">
+            <span class="notif-type-tag" [ngClass]="'tag-' + notif.type">
+              {{ notif.type | uppercase }}
+            </span>
+            <span class="notif-date">
+              {{ notif.date | date:'dd/MM/yyyy à HH:mm' }}
+            </span>
+          </div>
+          
+          <h4 class="notif-title">{{ notif.title }}</h4>
+          <p class="notif-message">{{ notif.message }}</p>
+        </div>
+
+        <div class="notif-actions">
+          @if (!notif.read) {
+            <button
+              type="button"
+              class="btn-action btn-read"
+              (click)="markAsRead(notif.id)"
+              title="Marquer comme lu"
+            >
+              ✓ Lu
+            </button>
+          }
+          <button
+            type="button"
+            class="btn-action btn-delete"
+            (click)="deleteNotification(notif.id)"
+            title="Supprimer la notification"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty-notifications">
+        <p class="empty-text">Aucune notification dans cette catégorie.</p>
+      </div>
+    }
+  </div>
+</div>

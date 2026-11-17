@@ -1,0 +1,27 @@
+<div class="conference-box">
+  <h3 class="conference-name">{{ conference.title | uppercase }}</h3>
+  
+  <div class="conference-details">
+    <p class="detail-item">
+      <span class="detail-label">Date :</span> {{ conference.date | date:'dd/MM/yyyy' }}
+    </p>
+    <p class="detail-item">
+      <span class="detail-label">Lieu :</span> {{ conference.place }}
+    </p>
+    <p class="detail-item">
+      <span class="detail-label">Places restantes :</span> {{ conference | placesRestantes }}
+    </p>
+  </div>
+
+  <div class="card-action">
+    <button
+      type="button"
+      class="btn-register"
+      [ngClass]="buttonClass"
+      [disabled]="placesRestantes === 0"
+      (click)="onRegister()"
+    >
+      S'inscrire
+    </button>
+  </div>
+</div>

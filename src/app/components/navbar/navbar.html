@@ -1,0 +1,19 @@
+<nav class="app-nav">
+  <div class="nav-container">
+    <ul class="nav-list">
+      @for (item of navList; track item) {
+        <li>
+          <button
+            type="button"
+            class="nav-pill"
+            [class.active]="activeItem === item"
+            [class.pill-subtle]="item === 'Amis' && activeItem !== item"
+            (click)="selectItem(item)"
+          >
+            {{ item }}
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+</nav>

@@ -1,0 +1,92 @@
+.friends-card {
+  border-left: 5px solid #16a34a;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: flex-start;
+  padding: 1.5rem 1.8rem;
+  margin-bottom: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.card-left {
+  margin-right: 1.5rem;
+  padding-top: 0.2rem;
+}
+
+.icon-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-green {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.card-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.card-body {
+  flex: 1;
+}
+
+.card-title {
+  margin: 0 0 1rem;
+  color: #12345d;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.inputs-row {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.friend-input {
+  flex: 1;
+  min-width: 140px;
+  max-width: 220px;
+  padding: 0.45rem 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  color: #1e293b;
+  outline: none;
+  background-color: #ffffff;
+}
+
+.friend-input:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+}
+
+.friends-bullet-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #1f2937;
+  font-size: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.friends-bullet-list li {
+  line-height: 1.5;
+}

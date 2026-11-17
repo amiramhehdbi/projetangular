@@ -1,0 +1,87 @@
+.conference-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 230px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.conference-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+}
+
+.conference-name {
+  margin: 0 0 1rem;
+  color: #123862;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  line-height: 1.3;
+  min-height: 2.6rem;
+}
+
+.conference-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.detail-item {
+  margin: 0;
+  font-size: 1rem;
+  color: #1e293b;
+}
+
+.detail-label {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.card-action {
+  margin-top: auto;
+}
+
+.btn-register {
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.55rem 1.2rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.btn-register:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Vert si encore disponible (> 10 places) */
+.btn-success {
+  background-color: #1b7a42;
+}
+.btn-success:hover {
+  background-color: #156637;
+}
+
+/* Orangé si places < 10 */
+.btn-warning {
+  background-color: #c9650b;
+}
+.btn-warning:hover {
+  background-color: #ab5407;
+}
+
+/* Rouge si 0 place restante */
+.btn-danger {
+  background-color: #b91c1c;
+  cursor: not-allowed;
+  opacity: 0.95;
+}
