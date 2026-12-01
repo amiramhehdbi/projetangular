@@ -1,0 +1,34 @@
+<section class="section-card details-section">
+  <div class="details-layout">
+    <div class="section-icon">🎤</div>
+
+    <div class="details-content">
+      <h2>Détail de la conférence</h2>
+
+      @if (conference(); as conf) {
+        <div class="selection-badge">Conférence sélectionnée depuis la liste.</div>
+
+        <div class="details-fields">
+          <p><strong>Titre :</strong> {{ conf.title }}</p>
+          <p><strong>Description :</strong> {{ conf.description }}</p>
+          <p><strong>Lieu :</strong> {{ conf.place }}</p>
+          <p><strong>Date :</strong> {{ conf.date | date:'yyyy-MM-dd' }}</p>
+          <p><strong>Places disponibles :</strong> {{ conf | placesRestantes }}</p>
+        </div>
+
+        <button
+          type="button"
+          class="btn-register"
+          [disabled]="(conf | placesRestantes) === 0"
+          (click)="sendInscription()"
+        >
+          S'inscrire
+        </button>
+      } @else {
+        <p class="empty-selection">
+          Aucune conférence sélectionnée. Cliquez sur une conférence dans la liste pour afficher ses détails.
+        </p>
+      }
+    </div>
+  </div>
+</section>

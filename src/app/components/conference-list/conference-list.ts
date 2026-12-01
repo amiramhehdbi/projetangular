@@ -1,61 +1,107 @@
 import { Component } from '@angular/core';
+import { CommonModule, DatePipe, UpperCasePipe, NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../../models/conference';
-import { ConferenceCard } from '../conference-card/conference-card';
+import { PlacesRestantesPipe } from '../../pipes/places-restantes-pipe';
+import { ConferenceDetails } from '../conference-details/conference-details';
 
 @Component({
   selector: 'app-conference-list',
-  imports: [FormsModule, ConferenceCard],
+  imports: [
+    CommonModule,
+    FormsModule,
+    DatePipe,
+    UpperCasePipe,
+    NgClass,
+    PlacesRestantesPipe,
+    ConferenceDetails, // Composant Fils importé dans le composant Père
+  ],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
 export class ConferenceList {
   searchTitle: string = '';
+  selectedConf: Conference | null = null;
 
-  // La liste des conférences est définie dans la classe TypeScript "ConferenceList"
-  conferenceList: Conference[] = [
+  conferences: Conference[] = [
     {
       id: 1,
       title: 'Angular 21 Conference',
-      description: 'Découvrez les nouveautés majeures d’Angular 21, les Signals avancés et les performances optimales.',
-      date: '2027-11-15',
+      description: 'Les nouveautés d’Angular 21 : signals, zoneless et contrôle de flux natif.',
+      date: new Date(2027, 10, 15),
       place: 'Tunis',
-      maxParticipants: 30,
-      nbParticipants: 5, // 25 places restantes -> bouton vert
+      maxParticipants: 100,
+      nbParticipants: 75,
     },
     {
       id: 2,
       title: 'Signals Workshop',
-      description: 'Atelier pratique sur la programmation réactive moderne avec les Signals et composants standalone.',
-      date: '2027-11-30',
+      description: 'Atelier pratique sur la gestion d’état réactive avec les signals.',
+      date: new Date(2027, 10, 30),
       place: 'Ariana',
-      maxParticipants: 20,
-      nbParticipants: 14, // 6 places restantes (< 10) -> bouton orangé
+      maxParticipants: 30,
+      nbParticipants: 24,
     },
     {
       id: 3,
       title: 'Web Conference',
-      description: 'Rencontre annuelle sur les tendances du web, architectures frontend et écosystème JavaScript.',
-      date: '2027-11-20',
+      description: 'Panorama des technologies web modernes.',
+      date: new Date(2027, 10, 20),
       place: 'Sousse',
-      maxParticipants: 15,
-      nbParticipants: 15, // 0 place restante -> bouton rouge
+      maxParticipants: 50,
+      nbParticipants: 50,
+    },
+    {
+      // Conférence passée : elle ne doit PAS apparaître (filtre « à venir »)
+      id: 4,
+      title: 'TypeScript Day',
+      description: 'Édition 2025, déjà terminée.',
+      date: new Date(2025, 4, 10),
+      place: 'Monastir',
+      maxParticipants: 80,
+      nbParticipants: 80,
     },
   ];
 
   get filteredConferences(): Conference[] {
-    if (!this.searchTitle.trim()) {
-      return this.conferenceList;
+    const today = new Date();
+    // Filtre des conférences à venir (date >= aujourd'hui)
+    let list = this.conferences.filter((conf) => new Date(conf.date) >= today);
+
+    // Filtrer par titre si une recherche est saisie
+    if (this.searchTitle.trim()) {
+      const query = this.searchTitle.toLowerCase().trim();
+      list = list.filter((conf) =>
+        conf.title.toLowerCase().includes(query)
+      );
     }
-    const query = this.searchTitle.toLowerCase().trim();
-    return this.conferenceList.filter((conference) =>
-      conference.title.toLowerCase().includes(query)
-    );
+
+    return list;
   }
 
-  inscrire(conference: Conference): void {
-    if (conference.nbParticipants < conference.maxParticipants) {
-      conference.nbParticipants++;
+  getPlacesRestantes(conf: Conference): number {
+    return Math.max(0, conf.maxParticipants - conf.nbParticipants);
+  }
+
+  // Utilisation de ngClass en TS (retourne un objet de classes booléennes)
+  getButtonClass(conf: Conference): { [key: string]: boolean } {
+    const places = this.getPlacesRestantes(conf);
+    return {
+      'btn-available': places >= 10,
+      'btn-low': places < 10 && places > 0,
+      'btn-full': places === 0,
+    };
+  }
+
+  // Sélection pour afficher le composant Fils (ConferenceDetails)
+  selectConference(conf: Conference): void {
+    this.selectedConf = conf;
+  }
+
+  // Méthode appelée lorsque le Fils émet son Output (équivalent à ShowData($event) sur le tableau)
+  inscrire(conf: Conference): void {
+    if (conf.nbParticipants < conf.maxParticipants) {
+      conf.nbParticipants++;
     }
   }
 }

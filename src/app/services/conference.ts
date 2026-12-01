@@ -9,29 +9,38 @@ export class ConferenceService {
     {
       id: 1,
       title: 'Angular 21 Conference',
-      description: 'Découvrez les nouveautés majeures d’Angular 21, les Signals avancés et les performances optimales.',
-      date: '2027-11-15',
+      description: 'Les nouveautés d’Angular 21 : signals, zoneless et contrôle de flux natif.',
+      date: new Date(2027, 10, 15),
       place: 'Tunis',
-      maxParticipants: 30,
-      nbParticipants: 5, // 25 places restantes -> bouton vert
+      maxParticipants: 100,
+      nbParticipants: 75,
     },
     {
       id: 2,
       title: 'Signals Workshop',
-      description: 'Atelier pratique sur la programmation réactive moderne avec les Signals et composants standalone.',
-      date: '2027-11-30',
+      description: 'Atelier pratique sur la gestion d’état réactive avec les signals.',
+      date: new Date(2027, 10, 30),
       place: 'Ariana',
-      maxParticipants: 20,
-      nbParticipants: 14, // 6 places restantes (< 10) -> bouton orangé
+      maxParticipants: 30,
+      nbParticipants: 24,
     },
     {
       id: 3,
       title: 'Web Conference',
-      description: 'Rencontre annuelle sur les tendances du web, architectures frontend et écosystème JavaScript.',
-      date: '2027-11-20',
+      description: 'Panorama des technologies web modernes.',
+      date: new Date(2027, 10, 20),
       place: 'Sousse',
-      maxParticipants: 15,
-      nbParticipants: 15, // 0 place restante -> bouton rouge
+      maxParticipants: 50,
+      nbParticipants: 50,
+    },
+    {
+      id: 4,
+      title: 'TypeScript Day',
+      description: 'Édition 2025, déjà terminée.',
+      date: new Date(2025, 4, 10),
+      place: 'Monastir',
+      maxParticipants: 80,
+      nbParticipants: 80,
     },
   ];
 

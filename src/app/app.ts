@@ -7,7 +7,6 @@ import { FriendsList } from './components/friends-list/friends-list';
 import { Notifications } from './components/notifications/notifications';
 import { ConferenceList } from './components/conference-list/conference-list';
 import { Footer } from './components/footer/footer';
-import { NotificationsPage } from './pages/notifications/notifications';
 
 @Component({
   selector: 'app-root',
@@ -19,7 +18,6 @@ import { NotificationsPage } from './pages/notifications/notifications';
     Notifications,
     ConferenceList,
     Footer,
-    NotificationsPage,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',

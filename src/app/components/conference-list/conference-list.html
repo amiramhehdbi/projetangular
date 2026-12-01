@@ -1,37 +1,60 @@
-<div class="card conference-list-card">
-  <div class="card-header-row">
-    <div class="icon-circle icon-teal">
-      <svg viewBox="0 0 24 24" class="card-icon" fill="currentColor">
-        <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/>
-      </svg>
-    </div>
-    <div class="header-text">
-      <h2 class="card-title">Liste des conférences à venir</h2>
-      <p class="card-subtitle">Cliquez sur une conférence pour afficher ses détails.</p>
-    </div>
-  </div>
-
-  <!-- Barre de recherche en two-way data-binding -->
-  <div class="search-box">
-    <input
-      type="text"
-      [(ngModel)]="searchTitle"
-      class="search-input"
-      placeholder="Taper le titre de la conférence"
-    />
-  </div>
-
-  <!-- Affichage de la liste des conférences avec le contrôle de flux natif @for et @empty -->
-  <div class="conferences-grid">
-    @for (conf of filteredConferences; track conf.id) {
-      <app-conference-card
-        [conference]="conf"
-        (register)="inscrire($event)"
-      ></app-conference-card>
-    } @empty {
-      <div class="empty-message">
-        <p>Aucune conférence trouvée pour "{{ searchTitle }}".</p>
+<section class="section-card conf-section" style="--accent: #0f766e; --accent-soft: #e0f7f5">
+  <div class="section-body">
+    <div class="conf-header">
+      <div class="section-icon">📅</div>
+      <div>
+        <h2>Liste des conférences à venir</h2>
+        <p class="hint">Cliquez sur une conférence pour afficher ses détails.</p>
       </div>
+    </div>
+
+    <!-- Aucune conférence enregistrée -->
+    @if (filteredConferences.length === 0) {
+      <p class="empty">Aucune conférence n'est enregistrée pour le moment.</p>
     }
+
+    <!-- Two-way data binding : la saisie met à jour searchTitle et la liste se filtre -->
+    <input
+      class="search"
+      type="text"
+      placeholder="Taper le titre de la conférence"
+      [(ngModel)]="searchTitle"
+    />
+
+    <div class="grid">
+      @for (conf of filteredConferences; track conf.id) {
+        <article
+          class="conf-card"
+          [class.selected]="selectedConf?.id === conf.id"
+          (click)="selectConference(conf)"
+        >
+          <!-- Pipe uppercase : affichage en majuscules sans modifier la donnée -->
+          <h3>{{ conf.title | uppercase }}</h3>
+
+          <!-- Pipe date : formatage de la date -->
+          <p><strong>Date :</strong> {{ conf.date | date:'dd/MM/yyyy' }}</p>
+          <p><strong>Lieu :</strong> {{ conf.place }}</p>
+          <p><strong>Places restantes :</strong> {{ conf | placesRestantes }}</p>
+
+          <!-- Utilisation de ngClass en HTML lié à la méthode du TS -->
+          <button
+            class="btn"
+            [ngClass]="getButtonClass(conf)"
+            [disabled]="getPlacesRestantes(conf) === 0"
+            (click)="inscrire(conf); $event.stopPropagation()"
+          >
+            S'inscrire
+          </button>
+        </article>
+      }
+    </div>
   </div>
-</div>
+</section>
+
+<!-- Communication Père -> Fils : [conference]="selectedConf" (Input)
+     Communication Fils -> Père : (inscrire)="inscrire($event)" (Output)
+     Affiché simultanément dans la même page -->
+<app-conference-details
+  [conference]="selectedConf"
+  (inscrire)="inscrire($event)"
+></app-conference-details>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-notifications',
@@ -7,14 +7,14 @@ import { Component } from '@angular/core';
   styleUrl: './notifications.css',
 })
 export class Notifications {
-  showNotifications: boolean = false;
+  notifications = signal([
+    'Une nouvelle conférence est disponible.',
+    'Sami vous a envoyé une invitation.',
+  ]);
 
-  notificationsList: string[] = [
-    'Votre inscription à la conférence "Signals Workshop" a bien été enregistrée.',
-    'Nouvelle conférence ajoutée : "Angular 21 Conference".',
-  ];
+  show = signal(false);
 
-  toggleNotifications(): void {
-    this.showNotifications = !this.showNotifications;
+  shownotifications(): void {
+    this.show.set(!this.show());
   }
 }

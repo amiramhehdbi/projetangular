@@ -6,21 +6,29 @@
 
 <!-- Contenu principal -->
 <main class="page-container">
-  @if (activeItem === 'Notifications') {
-    <!-- Page dédiée aux notifications -->
-    <app-notifications-page></app-notifications-page>
-  } @else {
-    <!-- Profil utilisateur -->
-    <app-profile></app-profile>
-
-    <!-- Liste des amis -->
-    <app-friends-list></app-friends-list>
-
-    <!-- Zone de notifications -->
-    <app-notifications></app-notifications>
-
-    <!-- Liste des conférences à venir -->
-    <app-conference-list></app-conference-list>
+  @switch (activeItem) {
+    @case ('Conférences') {
+      <!-- Partie Conférences : Liste des conférences à venir -->
+      <app-conference-list></app-conference-list>
+    }
+    @case ('Notifications') {
+      <!-- Partie Notifications -->
+      <app-notifications></app-notifications>
+    }
+    @case ('Profil') {
+      <!-- Partie Profil -->
+      <app-profile></app-profile>
+    }
+    @case ('Amis') {
+      <!-- Partie Amis -->
+      <app-friends-list></app-friends-list>
+    }
+    @default {
+      <!-- Page d'accueil : Profil, Liste des amis, Zone de notifications -->
+      <app-profile></app-profile>
+      <app-friends-list></app-friends-list>
+      <app-notifications></app-notifications>
+    }
   }
 </main>
 
